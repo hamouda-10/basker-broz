@@ -1,0 +1,6 @@
+{
+  "name": "باسكر بروز | شاي مثلج بالنقع البارد",
+  "description": "متجر باسكر بروز للشاي المثلج المنقوع على البارد في مصر مع تجربة الحرباء التفاعلية وخيارات الدفع المحلية بالجنيه المصري.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

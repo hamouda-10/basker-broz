@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --font-ruqaa: "Aref Ruqaa", serif;
+  --font-sans: "Tajawal", system-ui, -apple-system, sans-serif;
+  --color-ink: #32100a;
+  --color-ink-muted: #684237;
+  --color-accent: #d45022;
+  --color-accent-hover: #bb4218;
+  --color-cream: #fff1de;
+  --color-paper: #fcf7f1;
+  --color-sand: #f4ebe0;
+  --color-line: rgba(50, 16, 10, 0.12);
+}
+
+:root {
+  color-scheme: light;
+  --ink: #32100a;
+  --ink-muted: #684237;
+  --accent: #d45022;
+  --accent-hover: #bb4218;
+  --cream: #fff1de;
+  --paper: #fcf7f1;
+  --sand: #f4ebe0;
+  --nav-bg: rgba(255, 255, 255, 0.14);
+  --nav-border: rgba(255, 255, 255, 0.25);
+  --card-bg: rgba(255, 255, 255, 0.17);
+  --card-border: rgba(255, 255, 255, 0.24);
+  --menu-bg: rgba(255, 246, 234, 0.96);
+  --ease-basker: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-hover: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus outlines per accessibility spec */
+:focus-visible {
+  outline: 2px solid #32100a;
+  outline-offset: 3px;
+}
+
+/* Navigation link underline animation */
+.nav-link-underline {
+  position: relative;
+  display: inline-block;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-hover);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Orange primary buttons */
+.btn-basker-primary {
+  background-color: var(--accent);
+  color: var(--cream);
+  transition: background-color 0.25s var(--ease-hover), transform 0.16s var(--ease-hover);
+}
+.btn-basker-primary:hover {
+  background-color: var(--accent-hover);
+}
+.btn-basker-primary:active {
+  transform: scale(0.97);
+}
+
+/* Secondary outlined button */
+.btn-basker-outline {
+  color: var(--ink);
+  border-color: var(--ink);
+  background-color: transparent;
+  transition: background-color 0.3s var(--ease-hover), color 0.3s var(--ease-hover), transform 0.16s var(--ease-hover);
+}
+.btn-basker-outline:hover {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+.btn-basker-outline:hover .btn-arrow {
+  transform: translateX(-4px);
+}
+.btn-arrow {
+  transition: transform 0.35s var(--ease-hover);
+}
+
+/* Hero load entrance animations */
+@keyframes heroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes heroSlideDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroCardUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroTitleRise {
+  from { transform: translateY(110%); opacity: 0.2; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.intro-scene {
+  opacity: 0;
+  animation: heroFade 700ms ease-out forwards;
+}
+.intro-nav {
+  opacity: 0;
+  animation: heroSlideDown 850ms var(--ease-basker) forwards;
+}
+.intro-title-1 {
+  transform: translateY(110%);
+  animation: heroTitleRise 1000ms var(--ease-basker) 120ms forwards;
+}
+.intro-title-2 {
+  transform: translateY(110%);
+  animation: heroTitleRise 1000ms var(--ease-basker) 250ms forwards;
+}
+.intro-para-line {
+  opacity: 0;
+  animation: heroSlideUp 800ms var(--ease-basker) forwards;
+}
+.intro-card {
+  opacity: 0;
+  animation: heroCardUp 850ms var(--ease-basker) 620ms forwards;
+}
+.intro-cta {
+  opacity: 0;
+  animation: heroSlideUp 850ms var(--ease-basker) 720ms forwards;
+}
+
+/* Basket squash & badge pop animations */
+@keyframes basketSquash {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(4px) scale(1.18, 0.8); }
+  60% { transform: translateY(-3px) scale(0.94, 1.1); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.animate-basket-squash {
+  animation: basketSquash 460ms var(--ease-basker);
+}
+
+@keyframes badgePopNew {
+  0% { transform: scale(0); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes badgePopUpdate {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.animate-badge-new {
+  animation: badgePopNew 420ms var(--ease-basker);
+}
+.animate-badge-update {
+  animation: badgePopUpdate 420ms var(--ease-basker);
+}
+
+@keyframes glassDip {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.86); }
+  100% { transform: scale(1); }
+}
+.animate-glass-dip {
+  animation: glassDip 420ms var(--ease-basker);
+}
+
+/* Menu dropdown fade/drop */
+@keyframes menuOpen {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-menu-open {
+  animation: menuOpen 300ms var(--ease-basker) forwards;
+}
+
+/* Drawer / Modal */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInFromLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes scaleInModal {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 220ms ease-out forwards;
+}
+.animate-drawer-rtl {
+  animation: slideInFromLeft 320ms var(--ease-basker) forwards;
+}
+.animate-modal-in {
+  animation: scaleInModal 260ms var(--ease-basker) forwards;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .intro-scene,
+  .intro-nav,
+  .intro-title-1,
+  .intro-title-2,
+  .intro-para-line,
+  .intro-card,
+  .intro-cta {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .animate-basket-squash,
+  .animate-badge-new,
+  .animate-badge-update,
+  .animate-glass-dip,
+  .animate-menu-open {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 16, 10, 0.22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 16, 10, 0.36);
+}
